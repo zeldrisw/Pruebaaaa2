@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "279338393819",
+    "project_id": "pruebaiimoviles",
+    "storage_bucket": "pruebaiimoviles.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:279338393819:android:ae7ca57e57ca0411262cfe",
+        "android_client_info": {
+          "package_name": "com.example.flutter_aplication1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCaTMXUPT7njkt0huJU9u06xVT0VWxppls"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

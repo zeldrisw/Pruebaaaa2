@@ -1,0 +1,34 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/appointments/{appointmentId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function validAppointment() {
+        return request.resource.data.keys().hasOnly([
+            'id',
+            'specialty',
+            'day',
+            'createdAt'
+          ])
+          && request.resource.data.keys().hasAll([
+            'id',
+            'specialty',
+            'day',
+            'createdAt'
+          ])
+          && request.resource.data.id == appointmentId
+          && request.resource.data.specialty is string
+          && request.resource.data.day is string
+          && request.resource.data.day.size() == 10
+          && request.resource.data.createdAt is timestamp;
+      }
+
+      allow read, delete: if isOwner();
+      allow create, update: if isOwner() && validAppointment();
+    }
+  }
+}
